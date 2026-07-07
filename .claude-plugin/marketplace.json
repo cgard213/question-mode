@@ -1,0 +1,16 @@
+{
+  "name": "cgard213",
+  "owner": {
+    "name": "Chad Gardner"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by Chad Gardner."
+  },
+  "plugins": [
+    {
+      "name": "question-mode",
+      "source": "./",
+      "description": "Review and critically analyze copy, content, or design by questioning relentlessly one question at a time until mutual agreement is reached."
+    }
+  ]
+}

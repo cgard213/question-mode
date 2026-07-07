@@ -1,0 +1,11 @@
+{
+  "name": "question-mode",
+  "description": "Review and critically analyze copy, content, or design by questioning relentlessly one question at a time until mutual agreement is reached.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Chad Gardner"
+  },
+  "homepage": "https://github.com/cgard213/question-mode",
+  "repository": "https://github.com/cgard213/question-mode",
+  "license": "MIT"
+}

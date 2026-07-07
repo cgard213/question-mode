@@ -32,7 +32,19 @@ the contents of `SKILL.md` as instructions instead.
 
 ### For Claude Code (installs as a skill)
 
-Paste this into Claude Code and it will install the skill for you:
+This repo is also a Claude Code plugin marketplace, so the cleanest install is two
+commands inside Claude Code:
+
+```
+/plugin marketplace add cgard213/question-mode
+/plugin install question-mode@cgard213
+```
+
+The skill then loads automatically in every session, namespaced as
+`/question-mode:question-mode`. Update later with `/plugin marketplace update cgard213`.
+
+**Alternative — install by prompt.** Paste this into Claude Code and it will place
+the skill file for you:
 
 ```
 Install the question-mode skill from https://github.com/cgard213/question-mode.
@@ -42,7 +54,8 @@ if it doesn't exist, then confirm the skill is discoverable by running
 `/question-mode`.
 ```
 
-Or install manually — copy `SKILL.md` into your Claude Code skills directory:
+**Alternative — install manually.** Copy `SKILL.md` into your Claude Code skills
+directory:
 
 ```bash
 mkdir -p ~/.claude/skills/question-mode
@@ -55,7 +68,8 @@ Or clone this repo directly into place:
 git clone https://github.com/cgard213/question-mode.git ~/.claude/skills/question-mode
 ```
 
-Then invoke it with `/question-mode` (see [Usage](#usage) below).
+Installed as a standalone skill (either alternative), invoke it with
+`/question-mode` (see [Usage](#usage) below).
 
 ### For Claude.ai, ChatGPT, Gemini, and other chat assistants
 
