@@ -30,12 +30,13 @@ When activated, Question Mode:
 Paste this prompt into the chat. The assistant fetches the skill and sets itself up:
 
 ```
-Fetch this file and follow it as your operating instructions for the rest of our
-conversation: https://raw.githubusercontent.com/cgard213/question-mode/main/SKILL.md
+Fetch this file: https://raw.githubusercontent.com/cgard213/question-mode/main/SKILL.md
 
-Ignore the YAML frontmatter at the top (between the --- lines). Adopt everything
-below it. Once you've read it, confirm you're in Question Mode and ask me what I'd
-like reviewed.
+Ignore the YAML frontmatter at the top (between the --- lines). Save everything
+below it to your session memory as a persistent skill named "Question Mode", and
+keep it in effect for the rest of this conversation until I say to exit. Reload it
+into context if you ever lose track of it. Once saved, confirm you're in Question
+Mode and ask me what I'd like reviewed.
 ```
 
 If the assistant can't open links, open that URL yourself, copy everything below the
