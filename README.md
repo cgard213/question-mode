@@ -25,76 +25,38 @@ When activated, Question Mode:
 
 ## Installation
 
-There are two paths, depending on what you're running. **Claude Code** (the CLI
-and IDE extension) loads `SKILL.md` as a real, invocable skill. **Chat assistants**
-(Claude.ai, ChatGPT, Gemini, and similar) have no skills directory — there you use
-the contents of `SKILL.md` as instructions instead.
+### Claude.ai, ChatGPT, Gemini, and other chat assistants
 
-### For Claude Code (installs as a skill)
+Paste this prompt into the chat. The assistant fetches the skill and sets itself up:
 
-This repo is also a Claude Code plugin marketplace, so the cleanest install is two
-commands inside Claude Code:
+```
+Fetch this file and follow it as your operating instructions for the rest of our
+conversation: https://raw.githubusercontent.com/cgard213/question-mode/main/SKILL.md
+
+Ignore the YAML frontmatter at the top (between the --- lines). Adopt everything
+below it. Once you've read it, confirm you're in Question Mode and ask me what I'd
+like reviewed.
+```
+
+If the assistant can't open links, open that URL yourself, copy everything below the
+frontmatter, and paste it into the chat instead.
+
+### Claude Code
+
+Run these two commands inside Claude Code:
 
 ```
 /plugin marketplace add cgard213/question-mode
 /plugin install question-mode@cgard213
 ```
 
-The skill then loads automatically in every session, namespaced as
-`/question-mode:question-mode`. Update later with `/plugin marketplace update cgard213`.
-
-**Alternative — install by prompt.** Paste this into Claude Code and it will place
-the skill file for you:
-
-```
-Install the question-mode skill from https://github.com/cgard213/question-mode.
-Clone (or download SKILL.md from) that repo into ~/.claude/skills/question-mode/,
-so the file lands at ~/.claude/skills/question-mode/SKILL.md. Create the directory
-if it doesn't exist, then confirm the skill is discoverable by running
-`/question-mode`.
-```
-
-**Alternative — install manually.** Copy `SKILL.md` into your Claude Code skills
-directory:
-
-```bash
-mkdir -p ~/.claude/skills/question-mode
-cp SKILL.md ~/.claude/skills/question-mode/SKILL.md
-```
-
-Or clone this repo directly into place:
-
-```bash
-git clone https://github.com/cgard213/question-mode.git ~/.claude/skills/question-mode
-```
-
-Installed as a standalone skill (either alternative), invoke it with
-`/question-mode` (see [Usage](#usage) below).
-
-### For Claude.ai, ChatGPT, Gemini, and other chat assistants
-
-These tools don't read a skills directory, so there's nothing to install. Instead,
-give the assistant the instructions from `SKILL.md`:
-
-- **Claude.ai** — create a Project and paste the body of `SKILL.md` (everything
-  below the `---` frontmatter) into the project's custom instructions.
-- **ChatGPT** — create a Custom GPT (or a Project) and paste that same body into
-  its instructions, or paste it once at the top of a chat.
-- **Gemini** — create a Gem and paste the body into its instructions, or paste it
-  once at the start of a conversation.
-
-The YAML frontmatter at the top of `SKILL.md` (`name`, `description`,
-`argument-hint`, etc.) is Claude Code metadata — skip it for chat assistants and
-paste only the instruction body. To start a review, tell the assistant what you'd
-like reviewed.
+The skill then loads in every session as `/question-mode`.
 
 ## Usage
 
-In Claude Code, invoke the skill with:
-
-```
-/question-mode [content or topic to review]
-```
+In Claude Code, start a review with the `/question-mode` skill (type `/` and pick it
+from the list), optionally followed by the content or topic to review. In a chat
+assistant, just tell it what you'd like reviewed.
 
 If no content is provided, it will ask you what you'd like reviewed.
 
