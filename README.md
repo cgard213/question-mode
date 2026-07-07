@@ -25,6 +25,20 @@ When activated, Question Mode:
 
 ## Installation
 
+### Install with a prompt (recommended)
+
+Paste this into Claude Code and it will install the skill for you:
+
+```
+Install the question-mode skill from https://github.com/cgard213/question-mode.
+Clone (or download SKILL.md from) that repo into ~/.claude/skills/question-mode/,
+so the file lands at ~/.claude/skills/question-mode/SKILL.md. Create the directory
+if it doesn't exist, then confirm the skill is discoverable by running
+`/question-mode`.
+```
+
+### Install manually
+
 Copy the `SKILL.md` file into your Claude Code skills directory:
 
 ```bash
