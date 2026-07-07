@@ -25,7 +25,12 @@ When activated, Question Mode:
 
 ## Installation
 
-### Install with a prompt (recommended)
+There are two paths, depending on what you're running. **Claude Code** (the CLI
+and IDE extension) loads `SKILL.md` as a real, invocable skill. **Chat assistants**
+(Claude.ai, ChatGPT, Gemini, and similar) have no skills directory — there you use
+the contents of `SKILL.md` as instructions instead.
+
+### For Claude Code (installs as a skill)
 
 Paste this into Claude Code and it will install the skill for you:
 
@@ -37,20 +42,37 @@ if it doesn't exist, then confirm the skill is discoverable by running
 `/question-mode`.
 ```
 
-### Install manually
-
-Copy the `SKILL.md` file into your Claude Code skills directory:
+Or install manually — copy `SKILL.md` into your Claude Code skills directory:
 
 ```bash
 mkdir -p ~/.claude/skills/question-mode
 cp SKILL.md ~/.claude/skills/question-mode/SKILL.md
 ```
 
-Or clone this repo directly:
+Or clone this repo directly into place:
 
 ```bash
 git clone https://github.com/cgard213/question-mode.git ~/.claude/skills/question-mode
 ```
+
+Then invoke it with `/question-mode` (see [Usage](#usage) below).
+
+### For Claude.ai, ChatGPT, Gemini, and other chat assistants
+
+These tools don't read a skills directory, so there's nothing to install. Instead,
+give the assistant the instructions from `SKILL.md`:
+
+- **Claude.ai** — create a Project and paste the body of `SKILL.md` (everything
+  below the `---` frontmatter) into the project's custom instructions.
+- **ChatGPT** — create a Custom GPT (or a Project) and paste that same body into
+  its instructions, or paste it once at the top of a chat.
+- **Gemini** — create a Gem and paste the body into its instructions, or paste it
+  once at the start of a conversation.
+
+The YAML frontmatter at the top of `SKILL.md` (`name`, `description`,
+`argument-hint`, etc.) is Claude Code metadata — skip it for chat assistants and
+paste only the instruction body. To start a review, tell the assistant what you'd
+like reviewed.
 
 ## Usage
 
